@@ -1,0 +1,58 @@
+# Python bytecode and tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+m-venv/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Generated experiment output and reports
+outputs/*
+!outputs/.gitkeep
+reports/
+*.log
+*.tmp
+*.temp
+
+# Backups, archives, database files, and local dumps
+*.bak
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+backups/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local assistant/workspace metadata
+.agents/
+.codex/
