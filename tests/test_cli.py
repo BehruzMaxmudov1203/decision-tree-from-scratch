@@ -14,6 +14,8 @@ CLI_TO_CONFIG = {
     "min_samples_split": "min_samples_split",
     "min_samples_leaf": "min_samples_leaf",
     "criterion": "criterion",
+    "cv_folds": "cv_folds",
+    "metrics_path": "metrics_path",
 }
 
 
@@ -25,4 +27,6 @@ def test_cli_defaults_match_experiment_config() -> None:
     for option, config_field in CLI_TO_CONFIG.items():
         assert config_field in config_fields
         assert getattr(args, option) == getattr(defaults, config_field), option
+    assert tuple(args.tuning_depths) == defaults.tuning_depths
     assert args.no_plots is (not defaults.make_plots)
+    assert args.no_tuning is (not defaults.tune)

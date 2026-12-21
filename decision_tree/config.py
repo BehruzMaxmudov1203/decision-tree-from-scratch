@@ -20,7 +20,12 @@ def _default_output_dir() -> Path:
 
 @dataclass(frozen=True)
 class ExperimentConfig:
-    """Runtime settings for a reproducible experiment."""
+    """Runtime settings for a reproducible experiment.
+
+    With ``tune=True`` (the default) ``max_depth`` is selected from
+    ``tuning_depths`` by stratified K-fold cross-validation on the training
+    rows; ``max_depth`` is only used when ``tune=False``.
+    """
 
     data_path: Path = field(default_factory=_default_data_path)
     output_dir: Path = field(default_factory=_default_output_dir)
@@ -32,4 +37,13 @@ class ExperimentConfig:
     min_samples_leaf: int = 5
     criterion: str = "entropy"
     tuning_depths: tuple[int, ...] = (2, 4, 6, 8, 10, 12)
+    tune: bool = True
+    cv_folds: int = 5
     make_plots: bool = True
+    metrics_path: Path | None = None
+
+    @property
+    def resolved_metrics_path(self) -> Path:
+        """Where the JSON metrics are written (``output_dir/metrics.json`` by default)."""
+
+        return Path(self.metrics_path) if self.metrics_path is not None else Path(self.output_dir) / "metrics.json"
