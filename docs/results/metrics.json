@@ -1,0 +1,157 @@
+{
+  "package_version": "1.1.0",
+  "dataset": {
+    "file": "adult11.csv",
+    "sha256": "eb38208740f5fff6c1ef5ae67193413ed38f7edbbd24052b181a0e7c3b13a872",
+    "rows_after_cleaning": 48842,
+    "features": 14,
+    "positive_rate": 0.239282
+  },
+  "protocol": {
+    "split": "seeded random permutation",
+    "test_size": 0.3,
+    "random_state": 42,
+    "train_rows": 34190,
+    "train_rows_used": 5000,
+    "test_rows": 14652,
+    "model_selection": "stratified 5-fold cross-validation on the training rows only, scored by accuracy; ties keep the smaller max_depth",
+    "test_set_usage": "evaluated once, after model selection"
+  },
+  "fixed_params": {
+    "min_samples_split": 20,
+    "min_samples_leaf": 5,
+    "criterion": "entropy"
+  },
+  "cv_results": [
+    {
+      "max_depth": 2,
+      "fold_accuracies": [
+        0.792208,
+        0.811189,
+        0.807,
+        0.792793,
+        0.798799
+      ],
+      "mean_accuracy": 0.800398,
+      "std_accuracy": 0.007583,
+      "mean_train_accuracy": 0.8055
+    },
+    {
+      "max_depth": 4,
+      "fold_accuracies": [
+        0.829171,
+        0.854146,
+        0.842,
+        0.853854,
+        0.827828
+      ],
+      "mean_accuracy": 0.8414,
+      "std_accuracy": 0.011416,
+      "mean_train_accuracy": 0.84555
+    },
+    {
+      "max_depth": 6,
+      "fold_accuracies": [
+        0.831169,
+        0.854146,
+        0.849,
+        0.858859,
+        0.835836
+      ],
+      "mean_accuracy": 0.845802,
+      "std_accuracy": 0.010619,
+      "mean_train_accuracy": 0.8545
+    },
+    {
+      "max_depth": 8,
+      "fold_accuracies": [
+        0.843157,
+        0.857143,
+        0.841,
+        0.853854,
+        0.842843
+      ],
+      "mean_accuracy": 0.847599,
+      "std_accuracy": 0.006574,
+      "mean_train_accuracy": 0.8648
+    },
+    {
+      "max_depth": 10,
+      "fold_accuracies": [
+        0.836164,
+        0.848152,
+        0.829,
+        0.845846,
+        0.832833
+      ],
+      "mean_accuracy": 0.838399,
+      "std_accuracy": 0.007415,
+      "mean_train_accuracy": 0.873101
+    },
+    {
+      "max_depth": 12,
+      "fold_accuracies": [
+        0.83017,
+        0.835165,
+        0.826,
+        0.834835,
+        0.833834
+      ],
+      "mean_accuracy": 0.832001,
+      "std_accuracy": 0.003486,
+      "mean_train_accuracy": 0.8854
+    }
+  ],
+  "selected_params": {
+    "max_depth": 8
+  },
+  "final_model": {
+    "depth": 8,
+    "n_leaves": 78,
+    "train_accuracy": 0.8638
+  },
+  "test_metrics": {
+    "accuracy": 0.845072,
+    "majority_class_baseline_accuracy": 0.758804,
+    "per_class": {
+      "Class 0": {
+        "precision": 0.866407,
+        "recall": 0.940907,
+        "f1-score": 0.902121,
+        "support": 11118
+      },
+      "Class 1": {
+        "precision": 0.745151,
+        "recall": 0.543577,
+        "f1-score": 0.628599,
+        "support": 3534
+      }
+    },
+    "confusion_matrix": [
+      [
+        10461,
+        657
+      ],
+      [
+        1613,
+        1921
+      ]
+    ]
+  },
+  "feature_importances": {
+    "relationship": 0.408271,
+    "capital-gain": 0.186932,
+    "education-num": 0.143463,
+    "age": 0.11037,
+    "hours-per-week": 0.052167,
+    "capital-loss": 0.02734,
+    "fnlwgt": 0.01898,
+    "marital-status": 0.013205,
+    "workclass": 0.011006,
+    "occupation": 0.010517,
+    "education": 0.007891,
+    "gender": 0.006737,
+    "native-country": 0.001904,
+    "race": 0.001218
+  }
+}
