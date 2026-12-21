@@ -30,8 +30,7 @@ A small, readable implementation of a binary decision tree classifier built from
 │   └── plotting.py          # Matplotlib visualizations
 ├── tests/                   # Unit tests
 ├── main.py                  # Backward-compatible script entry point
-├── pyproject.toml           # Dependencies, packaging, and tooling
-└── .env.example             # Optional local path overrides
+└── pyproject.toml           # Dependencies, packaging, and tooling
 ```
 
 Generated charts are written to `outputs/`, which is intentionally ignored by Git.
@@ -86,12 +85,7 @@ python -m decision_tree \
 
 Use `--no-plots` for a faster headless run. All generated files are disposable and excluded from publication by `.gitignore`.
 
-To use local path overrides, copy `.env.example` to `.env`, export its values in your shell, or pass the equivalent CLI flags:
-
-```bash
-set -a && source .env && set +a
-python -m decision_tree
-```
+The default data and output locations can also be overridden with the `DATA_PATH` and `OUTPUT_DIR` environment variables; the `--data-path` and `--output-dir` flags take precedence.
 
 ## Test and lint
 
