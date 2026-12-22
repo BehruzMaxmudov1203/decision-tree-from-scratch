@@ -28,6 +28,8 @@ All numbers below come from [`docs/results/metrics.json`](docs/results/metrics.j
 | 10 | 0.8384 | 0.0074 | 0.8731 |
 | 12 | 0.8320 | 0.0035 | 0.8854 |
 
+Std is the standard deviation of the five fold accuracies (population form, `ddof=0`). Depths 6 and 8 differ by 0.0018, less than one standard deviation, so the data do not clearly separate them; the selection rule takes the highest mean.
+
 Cross-validation selects `max_depth=8` (78 leaves). Single test-set evaluation of that model:
 
 | Metric | `<=50K` (class 0) | `>50K` (class 1) |
@@ -45,9 +47,11 @@ Earlier versions of this project chose `max_depth` by test-set accuracy, which m
 | --- | --- |
 | ![Training and cross-validation accuracy by depth](docs/images/learning_curve.png) | ![Confusion matrix](docs/images/confusion_matrix.png) |
 
-| Feature importance | Tree structure (depth-3 illustration) |
+| Feature importance | Tree structure (separate depth-3 tree) |
 | --- | --- |
 | ![Feature importance](docs/images/feature_importance.png) | ![Decision tree visualization](docs/images/decision_tree_viz.png) |
+
+The tree picture is not the selected model. It shows a separate tree with `max_depth=3` and `min_samples_split=50`, fitted on 2,000 of the training rows so that it stays readable.
 
 ## How correctness is verified
 
@@ -153,15 +157,15 @@ pre-commit install   # optional: run ruff and file checks before every commit
 - `random_state` on `DecisionTreeNumPy` is kept for backward compatibility; the split search no longer uses random numbers. `max_thresholds` (default `None`, meaning every threshold) can limit the search to evenly spaced candidates.
 - There is no `predict_proba`. The tree is meant for learning and experimentation, not as a replacement for a production library.
 
-## Data and license
+## Dataset source and licence
 
 `data/adult11.csv` is the Adult data set from the UCI Machine Learning Repository, extracted by Barry Becker from the 1994 US Census database:
 
 Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20
 
-UCI distributes the data set under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) licence.
+UCI distributes the data set under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) licence. This licence covers the data set only.
 
-The CSV contains all 48,842 rows of the UCI files `adult.test` (16,281 rows, first) and `adult.data` (32,561 rows), in their original order, with three formatting changes: a header row was added, with the `sex` column named `gender` and the class column named `salary`; the space after each comma was removed; and the trailing `.` of the `adult.test` labels was removed. This was checked against the UCI archive in December 2026.
+The CSV contains all 48,842 rows of the UCI files `adult.test` (16,281 rows, first) and `adult.data` (32,561 rows), in their original order, with four formatting changes: a header row was added, with the `sex` column named `gender` and the class column named `salary`; the space after each comma was removed; the trailing `.` of the `adult.test` labels was removed; and lines end with CRLF (Windows) instead of LF. This was checked against the UCI archive in December 2026.
 
 ## Authorship and AI assistance
 
