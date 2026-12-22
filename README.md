@@ -155,7 +155,13 @@ pre-commit install   # optional: run ruff and file checks before every commit
 
 ## Data and license
 
-The bundled dataset `data/adult11.csv` is third-party data. Its provenance and license terms are not yet documented in this repository; check them before redistributing the file.
+`data/adult11.csv` is the Adult data set from the UCI Machine Learning Repository, extracted by Barry Becker from the 1994 US Census database:
+
+Becker, B. & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20
+
+UCI distributes the data set under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) licence.
+
+The CSV contains all 48,842 rows of the UCI files `adult.test` (16,281 rows, first) and `adult.data` (32,561 rows), in their original order, with three formatting changes: a header row was added, with the `sex` column named `gender` and the class column named `salary`; the space after each comma was removed; and the trailing `.` of the `adult.test` labels was removed. This was checked against the UCI archive in December 2026.
 
 ## Authorship and AI assistance
 
