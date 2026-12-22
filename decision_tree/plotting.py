@@ -173,7 +173,7 @@ def plot_learning_curve(
         axis.axvspan(depths[best_index], depths[-1], alpha=0.2, color="red", label="Overfitting zone")
     axis.set_xlabel("Tree depth (max_depth)")
     axis.set_ylabel("Accuracy")
-    axis.set_title("Learning Curve (Overfitting Analysis)", fontweight="bold")
+    axis.set_title("Validation Curve: Accuracy by max_depth", fontweight="bold")
     axis.legend(loc="best")
     axis.grid(True, alpha=0.3)
     figure.tight_layout()
