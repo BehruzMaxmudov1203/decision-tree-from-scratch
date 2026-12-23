@@ -99,11 +99,12 @@ def plot_accuracy_comparison(
     accuracies: list[float],
     output_path: str | Path | None = None,
     show: bool = False,
+    label: str = "Test accuracy",
 ) -> Path:
-    """Plot test accuracy against maximum tree depth."""
+    """Plot an accuracy curve (by default labelled as test accuracy) against tree depth."""
 
     figure, axis = plt.subplots(figsize=(10, 6))
-    axis.plot(depths, accuracies, "bo-", linewidth=2, markersize=8, label="Test accuracy")
+    axis.plot(depths, accuracies, "bo-", linewidth=2, markersize=8, label=label)
     axis.axhline(
         max(accuracies),
         color="green",
@@ -160,18 +161,19 @@ def plot_learning_curve(
     test_accuracies: list[float],
     output_path: str | Path | None = None,
     show: bool = False,
+    validation_label: str = "Test accuracy",
 ) -> Path:
-    """Plot train/test accuracy to expose overfitting."""
+    """Plot training accuracy against held-out accuracy to expose overfitting."""
 
     figure, axis = plt.subplots(figsize=(10, 6))
     axis.plot(depths, train_accuracies, "g^--", linewidth=2, markersize=8, label="Train accuracy")
-    axis.plot(depths, test_accuracies, "ro-", linewidth=2, markersize=8, label="Test accuracy")
+    axis.plot(depths, test_accuracies, "ro-", linewidth=2, markersize=8, label=validation_label)
     best_index = int(np.argmax(test_accuracies))
     if best_index < len(depths) - 1:
         axis.axvspan(depths[best_index], depths[-1], alpha=0.2, color="red", label="Overfitting zone")
     axis.set_xlabel("Tree depth (max_depth)")
     axis.set_ylabel("Accuracy")
-    axis.set_title("Learning Curve (Overfitting Analysis)", fontweight="bold")
+    axis.set_title("Validation Curve: Accuracy by max_depth", fontweight="bold")
     axis.legend(loc="best")
     axis.grid(True, alpha=0.3)
     figure.tight_layout()

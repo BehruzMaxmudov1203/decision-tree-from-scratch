@@ -6,7 +6,11 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 *.egg-info/
+build/
+dist/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 
 # Virtual environments
@@ -19,7 +23,6 @@ m-venv/
 # Local configuration and credentials
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.p12
